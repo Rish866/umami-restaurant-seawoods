@@ -118,12 +118,41 @@ header,section,footer,.marquee{position:relative;z-index:2}
 .dishrow:nth-of-type(even)::before{right:-180px;top:-60px}
 @media(prefers-reduced-motion:reduce){.heroStage,.plate .frame{transform:none!important}}
 
+
+/* ===== Premium UI effects (original code, concepts only) ===== */
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;transform-origin:0 50%;transform:scaleX(0);
+ background:linear-gradient(90deg,var(--red),var(--gold),#ffe9b0,var(--gold));box-shadow:0 0 14px #e8b34baa}
+.grad-text{background:linear-gradient(100deg,#f6ead9 10%,var(--gold) 32%,#fff3d6 50%,var(--red) 72%,var(--gold) 95%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;
+ animation:gradShift 7s ease-in-out infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.blur-in{opacity:0;filter:blur(16px);transform:translateY(34px);transition:opacity 1s ease,filter 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.blur-in.in{opacity:1;filter:blur(0);transform:none}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .65s ease}
+.btn:hover::after{left:130%}
+.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee:hover div{animation-play-state:paused}
+.marquee div span{transition:color .3s}
+.marquee div span:hover{color:#fff3d6}
+.fact{position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.fact::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+ background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#e8b34b38,transparent 65%)}
+.fact:hover{transform:translateY(-8px);border-color:#e8b34b88;box-shadow:0 24px 60px #000a,0 0 0 1px #e8b34b33,0 0 42px #e8b34b26}
+.fact:hover::before{opacity:1}
+.fact b,.fact span{position:relative;z-index:1}
+.chip{transition:transform .3s,border-color .3s}
+.chip:hover{transform:translateY(-3px);border-color:#e8b34baa}
+@media(prefers-reduced-motion:reduce){.grad-text{animation:none}.blur-in{opacity:1;filter:none;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"UMAMI Restaurant","servesCuisine":["Chinese","Indo-Chinese","Thai"],"telephone":"+918928460624","address":{"@type":"PostalAddress","streetAddress":"Shop No. 4, Plot No. 29, Nandidham CHS, Sector 42A, Krishna Changa Naik Marg, Seawoods","addressLocality":"Navi Mumbai","postalCode":"400706","addressCountry":"IN"},"openingHours":"Mo-Su 12:00-24:00"}
 </script>
 </head>
 <body>
+<div id="scrollProgress"></div>
 <header>
   <div class="logo">UMAMI</div>
   <div class="lang">
@@ -134,9 +163,9 @@ header,section,footer,.marquee{position:relative;z-index:2}
 
 <div class="hero">
   <div class="ring"></div>
-  <div class="heroShadow"></div><div class="heroStage tilt" id="heroStage"><img class="dish" id="heroDish" src="images/umami-noodles-real-v2.jpg?v=20261227-3d" alt="Noodles served at UMAMI Restaurant, Seawoods"></div><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+  <div class="heroShadow"></div><div class="heroStage tilt" id="heroStage"><img class="dish" id="heroDish" src="images/umami-noodles-real-v2.jpg?v=20261227-ui" alt="Noodles served at UMAMI Restaurant, Seawoods"></div><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
   <div>
-    <h1>UMAMI</h1>
+    <h1 class="grad-text">UMAMI</h1>
     <p class="sub" data-en="Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods" data-hi="चीनी, इंडो-चीनी और थाई स्वाद — सीवुड्स के दिल में">Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods</p>
     <div class="chips">
       <span class="chip">★ 4.2 <span data-en="on Zomato (dining)" data-hi="Zomato पर (डाइनिंग)">on Zomato (dining)</span></span>
@@ -159,7 +188,7 @@ header,section,footer,.marquee{position:relative;z-index:2}
   <p class="lead" data-en="Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day." data-hi="उमामी वह गहरा, नमकीन पाँचवाँ स्वाद है — और यही इस सीवुड्स किचन की पहचान है। वोक में बने चीनी व्यंजन, इंडो-चीनी पसंद और थाई गर्माहट, रोज़ दोपहर से आधी रात तक।">Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day.</p>
 
   <div class="dishrow">
-    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-chilli-chicken-real-v2.jpg?v=20261227-3d" alt="Chilli chicken served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-chilli-chicken-real-v2.jpg?v=20261227-ui" alt="Chilli chicken served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="Guest favourites" data-hi="मेहमानों की पसंद">Guest favourites</span>
       <h3 data-en="Bao, dumplings &amp; small plates" data-hi="बाओ, डम्पलिंग और छोटे प्लेट">Bao, dumplings &amp; small plates</h3>
@@ -168,7 +197,7 @@ header,section,footer,.marquee{position:relative;z-index:2}
   </div>
 
   <div class="dishrow rev">
-    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-noodles-real-v2.jpg?v=20261227-3d" alt="Wok noodles served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-noodles-real-v2.jpg?v=20261227-ui" alt="Wok noodles served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="From the wok" data-hi="वोक से">From the wok</span>
       <h3 data-en="Noodles, rice &amp; wok fire" data-hi="नूडल्स, चावल और वोक की आग">Noodles, rice &amp; wok fire</h3>
@@ -177,7 +206,7 @@ header,section,footer,.marquee{position:relative;z-index:2}
   </div>
 
   <div class="dishrow">
-    <figure class="plate"><div class="frame arch tilt"><img class="spin" src="images/umami-interior-real-v2.jpg?v=20261227-3d" alt="Inside UMAMI Restaurant, Seawoods"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame arch tilt"><img class="spin" src="images/umami-interior-real-v2.jpg?v=20261227-ui" alt="Inside UMAMI Restaurant, Seawoods"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="Thai warmth" data-hi="थाई गर्माहट">Thai warmth</span>
       <h3 data-en="A little Bangkok in Seawoods" data-hi="सीवुड्स में छोटा-सा बैंकॉक">A little Bangkok in Seawoods</h3>
@@ -284,10 +313,55 @@ if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.utils.toArray(".frame.circle .spin").forEach(img=>{
     gsap.fromTo(img,{rotate:-14,y:60},{rotate:14,y:-60,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}});
   });
-  gsap.utils.toArray("section h2, .dishrow > div, .fact, .visit").forEach(el=>{
+  gsap.utils.toArray(".dishrow > div, .visit").forEach(el=>{
     gsap.from(el,{y:50,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
   });
 }
+
+// Premium UI effects — original implementation
+(function(){
+  const bar=document.getElementById('scrollProgress');
+  let ticking=false;
+  const onScroll=()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  // blur-in headings
+  const heads=document.querySelectorAll('section h2, .dishrow h3, .visit h2');
+  heads.forEach(h=>h.classList.add('blur-in'));
+  if(reduced||!('IntersectionObserver' in window)){heads.forEach(h=>h.classList.add('in'))}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+    heads.forEach(h=>io.observe(h));
+  }
+  if(reduced)return;
+  // magnetic CTA (fine pointers only)
+  if(matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.btn, button.submit').forEach(el=>{
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect();
+        const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+        el.style.transition='transform .18s ease-out';
+        el.style.transform=`translate(${x*.28}px,${y*.38}px) scale(1.04)`;
+      });
+      el.addEventListener('pointerleave',()=>{
+        el.style.transition='transform .55s cubic-bezier(.2,.9,.3,1.4)';
+        el.style.transform='';
+      });
+    });
+  }
+  // hover glow tracking on menu/fact cards
+  document.querySelectorAll('.fact').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+})();
 </script>
 </body>
 </html>
