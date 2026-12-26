@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMAMI Restaurant — Chinese & Asian, Seawoods, Navi Mumbai</title>
+<meta name="description" content="UMAMI Restaurant, Sector 42A Seawoods, Navi Mumbai. Chinese, Indo-Chinese and Thai flavours. Call or WhatsApp +91 89284 60624. Open daily 12 noon to midnight.">
+<meta property="og:title" content="UMAMI Restaurant — Seawoods, Navi Mumbai">
+<meta property="og:description" content="Chinese, Indo-Chinese & Thai in Seawoods. Open daily 12 noon – midnight.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23120b08'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='%23e8b34b' font-family='Georgia'>U</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b08;--bg2:#1c110a;--cream:#f6ead9;--gold:#e8b34b;--red:#d64533;--muted:#c9b299}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Outfit,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;line-height:1.02}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:linear-gradient(rgba(18,11,8,.85),transparent);backdrop-filter:blur(6px)}
+.logo{font-family:Fraunces,serif;font-size:26px;letter-spacing:.35em;color:var(--gold)}
+.lang button{background:transparent;border:1px solid #ffffff44;color:var(--cream);padding:7px 14px;border-radius:99px;cursor:pointer;font-family:inherit}
+.lang button.on{background:var(--gold);color:#120b08;border-color:var(--gold);font-weight:600}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding:110px 5vw 60px}
+.hero .dish{position:absolute;width:min(72vw,560px);aspect-ratio:1;border-radius:50%;object-fit:cover;opacity:.9;box-shadow:0 40px 120px #000c;will-change:transform}
+.hero .ring{position:absolute;width:min(84vw,660px);aspect-ratio:1;border:1px solid #e8b34b55;border-radius:50%;animation:spin 40s linear infinite}
+.hero .ring::after{content:"UMAMI • SEAWOODS • NAVI MUMBAI • ";position:absolute;inset:-14px;color:var(--gold);letter-spacing:.5em;font-size:11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(64px,15vw,180px);letter-spacing:.12em;position:relative;z-index:2;text-shadow:0 10px 60px #000}
+.hero p.sub{position:relative;z-index:2;font-size:clamp(16px,2.4vw,22px);color:var(--cream);text-shadow:0 2px 20px #000;margin-top:10px}
+.chips{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.chip{background:#00000088;border:1px solid #ffffff33;padding:9px 18px;border-radius:99px;backdrop-filter:blur(8px)}
+.cta{position:relative;z-index:2;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn{padding:16px 32px;border-radius:99px;font-weight:600;font-size:17px;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.wa{background:#25d366;color:#06281a}.btn.call{background:var(--gold);color:#241505}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);letter-spacing:.3em;font-size:11px;z-index:2}
+.marquee{overflow:hidden;border-block:1px solid #e8b34b33;padding:16px 0;background:var(--bg2)}
+.marquee div{display:flex;gap:48px;white-space:nowrap;font-family:Fraunces,serif;font-size:26px;color:var(--gold);animation:mq 22s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 5vw;max-width:1240px;margin:auto}
+.kicker{color:var(--red);letter-spacing:.4em;font-size:12px;text-transform:uppercase;margin-bottom:16px}
+section h2{font-size:clamp(38px,6vw,72px);margin-bottom:22px}
+section p.lead{font-size:19px;color:var(--muted);max-width:680px;line-height:1.65}
+.dishrow{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin:90px 0}
+.dishrow.rev{direction:rtl}.dishrow.rev>*{direction:ltr}
+.plate{position:relative}
+.plate img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:0 30px 90px #000a;will-change:transform}
+.plate figcaption{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+.dishrow h3{font-size:clamp(30px,4.4vw,52px);margin-bottom:14px}
+.dishrow p{color:var(--muted);font-size:17px;line-height:1.7}
+.tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:5px 14px;font-size:13px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px}
+.fact{background:var(--bg2);border:1px solid #ffffff14;border-radius:22px;padding:28px}
+.fact b{font-family:Fraunces,serif;font-size:34px;color:var(--gold);display:block;margin-bottom:8px}
+.fact span{color:var(--muted);line-height:1.55}
+.visit{background:linear-gradient(160deg,#241207,#120b08);border:1px solid #e8b34b33;border-radius:32px;padding:clamp(30px,6vw,64px)}
+.visit .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;margin-top:30px}
+.visit h3{color:var(--gold);margin-bottom:10px;font-size:22px}
+.visit p{color:var(--muted);line-height:1.7}
+form{display:grid;gap:14px;margin-top:34px;max-width:560px}
+input,select,textarea{background:#00000066;border:1px solid #ffffff2b;border-radius:14px;padding:15px 18px;color:var(--cream);font-family:inherit;font-size:16px;width:100%}
+button.submit{background:#25d366;color:#06281a;border:0;padding:16px;border-radius:99px;font-weight:600;font-size:17px;cursor:pointer;font-family:inherit}
+footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;border-top:1px solid #ffffff14}
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:50;display:none;grid-template-columns:1fr 1fr}
+.sticky a{padding:17px;text-align:center;font-weight:600;font-size:16px}
+.sticky .c{background:var(--gold);color:#241505}.sticky .w{background:#25d366;color:#06281a}
+@media(max-width:760px){.dishrow{grid-template-columns:1fr}.sticky{display:grid}section{padding:80px 6vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"UMAMI Restaurant","servesCuisine":["Chinese","Indo-Chinese","Thai"],"telephone":"+918928460624","address":{"@type":"PostalAddress","streetAddress":"Shop No. 4, Plot No. 29, Nandidham CHS, Sector 42A, Krishna Changa Naik Marg, Seawoods","addressLocality":"Navi Mumbai","postalCode":"400706","addressCountry":"IN"},"openingHours":"Mo-Su 12:00-24:00"}
+</script>
+</head>
+<body>
+<header>
+  <div class="logo">UMAMI</div>
+  <div class="lang">
+    <button id="btnEn" class="on" onclick="setLang('en')">English</button>
+    <button id="btnHi" onclick="setLang('hi')">हिन्दी</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="ring"></div>
+  <img class="dish" id="heroDish" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=1100&q=80&auto=format&fit=crop" alt="Illustrative photograph of a noodle bowl — not a photograph of this restaurant's food">
+  <div>
+    <h1>UMAMI</h1>
+    <p class="sub" data-en="Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods" data-hi="चीनी, इंडो-चीनी और थाई स्वाद — सीवुड्स के दिल में">Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods</p>
+    <div class="chips">
+      <span class="chip">★ 4.2 <span data-en="on Zomato (dining)" data-hi="Zomato पर (डाइनिंग)">on Zomato (dining)</span></span>
+      <span class="chip" data-en="Open daily · 12 noon – midnight" data-hi="रोज़ खुला · दोपहर 12 – रात 12">Open daily · 12 noon – midnight</span>
+      <span class="chip">Sector 42A, Seawoods</span>
+    </div>
+    <div class="cta">
+      <a class="btn wa" href="https://wa.me/918928460624?text=Hello%20UMAMI%2C%20I%20would%20like%20to%20book%20a%20table." data-en="Book on WhatsApp" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+      <a class="btn call" href="tel:+918928460624" data-en="Call the restaurant" data-hi="रेस्टोरेंट को कॉल करें">Call the restaurant</a>
+    </div>
+  </div>
+  <div class="scrollhint" data-en="SCROLL TO TASTE ↓" data-hi="स्वाद के लिए स्क्रॉल करें ↓">SCROLL TO TASTE ↓</div>
+</div>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section>
+  <div class="kicker" data-en="The fifth taste" data-hi="पाँचवाँ स्वाद">The fifth taste</div>
+  <h2 data-en="Named after the taste you cannot forget." data-hi="उस स्वाद के नाम पर, जिसे भुलाया नहीं जा सकता।">Named after the taste you cannot forget.</h2>
+  <p class="lead" data-en="Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day." data-hi="उमामी वह गहरा, नमकीन पाँचवाँ स्वाद है — और यही इस सीवुड्स किचन की पहचान है। वोक में बने चीनी व्यंजन, इंडो-चीनी पसंद और थाई गर्माहट, रोज़ दोपहर से आधी रात तक।">Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day.</p>
+
+  <div class="dishrow">
+    <figure class="plate"><img class="spin" src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=900&q=80&auto=format&fit=crop" alt="Illustrative photograph of steamed dumplings"><figcaption data-en="Illustrative photograph — not this restaurant's dish" data-hi="उदाहरण तस्वीर — इस रेस्टोरेंट की डिश नहीं">Illustrative photograph — not this restaurant's dish</figcaption></figure>
+    <div>
+      <span class="tag" data-en="Guest favourites" data-hi="मेहमानों की पसंद">Guest favourites</span>
+      <h3 data-en="Bao, dumplings &amp; small plates" data-hi="बाओ, डम्पलिंग और छोटे प्लेट">Bao, dumplings &amp; small plates</h3>
+      <p data-en="Guests on public listings keep naming the chicken bao and seafood bao. Start small, share everything — that is how a table here begins. Ask the restaurant for today's full menu on WhatsApp." data-hi="सार्वजनिक लिस्टिंग पर मेहमान चिकन बाओ और सीफूड बाओ का नाम लेते हैं। छोटा शुरू करें, सब बाँटें — यहाँ मेज़ ऐसे ही शुरू होती है। आज का पूरा मेन्यू WhatsApp पर पूछें।">Guests on public listings keep naming the chicken bao and seafood bao. Start small, share everything — that is how a table here begins. Ask the restaurant for today's full menu on WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="dishrow rev">
+    <figure class="plate"><img class="spin" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=900&q=80&auto=format&fit=crop" alt="Illustrative photograph of wok noodles"><figcaption data-en="Illustrative photograph — not this restaurant's dish" data-hi="उदाहरण तस्वीर — इस रेस्टोरेंट की डिश नहीं">Illustrative photograph — not this restaurant's dish</figcaption></figure>
+    <div>
+      <span class="tag" data-en="From the wok" data-hi="वोक से">From the wok</span>
+      <h3 data-en="Noodles, rice &amp; wok fire" data-hi="नूडल्स, चावल और वोक की आग">Noodles, rice &amp; wok fire</h3>
+      <p data-en="Nasi goreng and chilli chicken are among the dishes reviewers mention most. High flame, quick toss, served hot — lunch, dinner, or a late plate before midnight." data-hi="नासी गोरेनग और चिली चिकन समीक्षकों के सबसे ज़्यादा बताए व्यंजनों में हैं। तेज़ आँच, झटपट वोक, गरम परोसा — दोपहर, रात, या आधी रात से पहले की आख़िरी प्लेट।">Nasi goreng and chilli chicken are among the dishes reviewers mention most. High flame, quick toss, served hot — lunch, dinner, or a late plate before midnight.</p>
+    </div>
+  </div>
+
+  <div class="dishrow">
+    <figure class="plate"><img class="spin" src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=900&q=80&auto=format&fit=crop" alt="Illustrative photograph of Asian small plates"><figcaption data-en="Illustrative photograph — not this restaurant's dish" data-hi="उदाहरण तस्वीर — इस रेस्टोरेंट की डिश नहीं">Illustrative photograph — not this restaurant's dish</figcaption></figure>
+    <div>
+      <span class="tag" data-en="Thai warmth" data-hi="थाई गर्माहट">Thai warmth</span>
+      <h3 data-en="A little Bangkok in Seawoods" data-hi="सीवुड्स में छोटा-सा बैंकॉक">A little Bangkok in Seawoods</h3>
+      <p data-en="Thai flavours sit beside the Chinese and Indo-Chinese kitchen, so one table can travel across Asia in a single meal. Menu and prices are confirmed by the restaurant — message them before you come." data-hi="थाई स्वाद चीनी और इंडो-चीनी किचन के साथ है, ताकि एक मेज़ एक ही खाने में पूरे एशिया की सैर कर सके। मेन्यू और दाम रेस्टोरेंट ही बताएगा — आने से पहले संदेश भेजें।">Thai flavours sit beside the Chinese and Indo-Chinese kitchen, so one table can travel across Asia in a single meal. Menu and prices are confirmed by the restaurant — message them before you come.</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>4.2 ★</b><span data-en="Dining rating on Zomato, from public listings" data-hi="Zomato पर डाइनिंग रेटिंग, सार्वजनिक लिस्टिंग से">Dining rating on Zomato, from public listings</span></div>
+    <div class="fact"><b>12–12</b><span data-en="Open every day, 12 noon to midnight" data-hi="रोज़ खुला, दोपहर 12 से रात 12 तक">Open every day, 12 noon to midnight</span></div>
+    <div class="fact"><b>3</b><span data-en="Kitchens in one — Chinese, Indo-Chinese, Thai" data-hi="एक में तीन किचन — चीनी, इंडो-चीनी, थाई">Kitchens in one — Chinese, Indo-Chinese, Thai</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="visit">
+    <div class="kicker" data-en="Visit us" data-hi="आइए">Visit us</div>
+    <h2 data-en="Your table in Seawoods" data-hi="सीवुड्स में आपकी मेज़">Your table in Seawoods</h2>
+    <div class="grid">
+      <div><h3 data-en="Address" data-hi="पता">Address</h3><p>Shop No. 4, Plot No. 29, Nandidham CHS, Sector 42A, Krishna Changa Naik Marg, Seawoods, Navi Mumbai 400706</p>
+      <p style="margin-top:12px"><a style="color:var(--gold)" href="https://www.google.com/maps/search/?api=1&query=UMAMI+Restaurant+Sector+42A+Seawoods+Navi+Mumbai" data-en="Get directions →" data-hi="रास्ता देखें →">Get directions →</a></p></div>
+      <div><h3 data-en="Hours" data-hi="समय">Hours</h3><p data-en="Every day · 12:00 noon – 12:00 midnight" data-hi="रोज़ · दोपहर 12:00 – रात 12:00">Every day · 12:00 noon – 12:00 midnight</p></div>
+      <div><h3 data-en="Contact" data-hi="संपर्क">Contact</h3><p><a href="tel:+918928460624">+91 89284 60624</a></p></div>
+    </div>
+    <form id="bookForm">
+      <input id="fName" required data-en-ph="Your name" data-hi-ph="आपका नाम" placeholder="Your name">
+      <input id="fWhen" required data-en-ph="When? e.g. Tonight 8 pm, 4 guests" data-hi-ph="कब? जैसे आज रात 8 बजे, 4 मेहमान" placeholder="When? e.g. Tonight 8 pm, 4 guests">
+      <textarea id="fNote" rows="2" data-en-ph="Anything else? (optional)" data-hi-ph="कुछ और? (वैकल्पिक)" placeholder="Anything else? (optional)"></textarea>
+      <button class="submit" type="submit" data-en="Send booking request on WhatsApp" data-hi="WhatsApp पर बुकिंग अनुरोध भेजें">Send booking request on WhatsApp</button>
+      <p style="color:var(--muted);font-size:14px" data-en="This opens WhatsApp with your message ready. Your table is confirmed only when the restaurant replies." data-hi="इससे WhatsApp में आपका संदेश तैयार खुलेगा। मेज़ तभी पक्की होगी जब रेस्टोरेंट जवाब दे।">This opens WhatsApp with your message ready. Your table is confirmed only when the restaurant replies.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p data-en="UMAMI Restaurant · Sector 42A, Seawoods, Navi Mumbai · +91 89284 60624" data-hi="UMAMI रेस्टोरेंट · सेक्टर 42A, सीवुड्स, नवी मुंबई · +91 89284 60624">UMAMI Restaurant · Sector 42A, Seawoods, Navi Mumbai · +91 89284 60624</p>
+  <p data-en="Details from public listings; please confirm menu, prices and timings with the restaurant. Food photographs are illustrative stock images, not photographs of this restaurant." data-hi="विवरण सार्वजनिक लिस्टिंग से हैं; मेन्यू, दाम और समय रेस्टोरेंट से पुष्टि करें। खाने की तस्वीरें उदाहरण स्टॉक तस्वीरें हैं, इस रेस्टोरेंट की नहीं।">Details from public listings; please confirm menu, prices and timings with the restaurant. Food photographs are illustrative stock images, not photographs of this restaurant.</p>
+</footer>
+
+<div class="sticky">
+  <a class="c" href="tel:+918928460624" data-en="Call now" data-hi="अभी कॉल करें">Call now</a>
+  <a class="w" href="https://wa.me/918928460624?text=Hello%20UMAMI%2C%20I%20would%20like%20to%20book%20a%20table." data-en="WhatsApp" data-hi="WhatsApp">WhatsApp</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const words=["BAO","WOK NOODLES","NASI GORENG","CHILLI CHICKEN","THAI CURRY","DUMPLINGS","SEAWOODS"];
+document.getElementById('mq').innerHTML=(words.concat(words).map(w=>"<span>"+w+" ✦</span>").join(""));
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=l==='hi'?el.dataset.hi:el.dataset.en});
+  document.querySelectorAll('[data-en-ph]').forEach(el=>{el.placeholder=l==='hi'?el.dataset.hiPh:el.dataset.enPh});
+  document.getElementById('btnEn').classList.toggle('on',l==='en');
+  document.getElementById('btnHi').classList.toggle('on',l==='hi');
+}
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg="Hello UMAMI, I would like to book a table.\nName: "+fName.value+"\nWhen: "+fWhen.value+(fNote.value?"\nNote: "+fNote.value:"");
+  window.open("https://wa.me/918928460624?text="+encodeURIComponent(msg),"_blank");
+});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to("#heroDish",{rotate:120,scale:1.12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+  gsap.utils.toArray(".spin").forEach(img=>{
+    gsap.fromTo(img,{rotate:-14,y:60},{rotate:14,y:-60,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}});
+  });
+  gsap.utils.toArray("section h2, .dishrow > div, .fact, .visit").forEach(el=>{
+    gsap.from(el,{y:50,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+  });
+}
+</script>
+</body>
+</html>
