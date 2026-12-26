@@ -68,6 +68,56 @@ footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14p
 .sticky .c{background:var(--gold);color:#241505}.sticky .w{background:#25d366;color:#06281a}
 @media(max-width:760px){.dishrow{grid-template-columns:1fr}.sticky{display:grid}section{padding:80px 6vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 3D photo presentation (photos themselves unaltered) ===== */
+body{background:
+ radial-gradient(900px 600px at 85% -5%, #d6453333, transparent 60%),
+ radial-gradient(1000px 700px at -10% 30%, #e8b34b26, transparent 60%),
+ radial-gradient(800px 600px at 110% 75%, #d6453322, transparent 60%),
+ linear-gradient(180deg,#160d08,#120b08 40%,#1a0f08)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+header,section,footer,.marquee{position:relative;z-index:2}
+.hero{perspective:1200px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:120vmax;height:120vmax;border-radius:50%;
+ background:radial-gradient(circle,#e8b34b2e 0%,#d6453318 38%,transparent 65%);filter:blur(10px)}
+.heroStage{position:absolute;width:min(72vw,560px);aspect-ratio:1;transform-style:preserve-3d;will-change:transform}
+.heroStage .dish{position:absolute;inset:0;width:100%;height:100%;opacity:.96;
+ filter:saturate(1.12) contrast(1.05);
+ box-shadow:0 60px 140px #000d,0 18px 50px #000a,inset 0 0 0 6px #e8b34b66}
+.heroStage::before{content:"";position:absolute;inset:-7%;border-radius:50%;z-index:-1;
+ background:conic-gradient(from 210deg,#e8b34b,#d64533,#7a2d16,#e8b34b);filter:blur(38px);opacity:.55;transform:translateZ(-90px)}
+.heroStage::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:translateZ(46px);
+ background:linear-gradient(125deg,#ffffff38 0%,#ffffff08 32%,transparent 48%,#00000030 100%)}
+.heroShadow{position:absolute;bottom:6%;width:min(56vw,430px);height:44px;border-radius:50%;
+ background:radial-gradient(ellipse,#000c,transparent 70%);filter:blur(14px)}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}
+.orb.a{width:16px;height:16px;background:radial-gradient(circle at 32% 30%,#ffe9b0,#e8b34b 60%,#8a5a12);top:20%;left:12%}
+.orb.b{width:10px;height:10px;background:radial-gradient(circle at 32% 30%,#ffb59f,#d64533 65%,#6e1c10);top:30%;right:14%}
+.orb.c{width:8px;height:8px;background:radial-gradient(circle at 32% 30%,#fff,#e8b34b 70%);bottom:24%;left:20%}
+.plate{perspective:1100px}
+.plate .frame{position:relative;transform-style:preserve-3d;will-change:transform}
+.plate .frame::before{content:"";position:absolute;inset:4% -4% -4% 4%;z-index:-1;
+ background:linear-gradient(145deg,#e8b34b55,#d6453340 55%,transparent);filter:blur(2px)}
+.plate .frame.circle::before{border-radius:50%}
+.plate .frame.arch::before{border-radius:999px 999px 28px 28px}
+.plate .frame::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateZ(40px);
+ background:linear-gradient(125deg,#ffffff30 0%,#ffffff06 30%,transparent 47%,#0000002b 100%)}
+.plate .frame.circle::after{border-radius:50%}
+.plate .frame.arch::after{border-radius:999px 999px 28px 28px}
+.plate img{filter:saturate(1.12) contrast(1.05);
+ box-shadow:0 55px 110px #000c,0 16px 44px #0009}
+.plate .frame.circle img{border:6px solid #e8b34b4d}
+.plate .frame.arch img{border-radius:999px 999px 28px 28px;aspect-ratio:4/5;border:6px solid #e8b34b4d}
+.plate .shadow{height:36px;margin:6px 8% 0;border-radius:50%;
+ background:radial-gradient(ellipse,#000b,transparent 70%);filter:blur(13px)}
+.dishrow{position:relative}
+.dishrow::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;z-index:-1;
+ background:radial-gradient(circle,#d6453326,transparent 65%);filter:blur(8px)}
+.dishrow:nth-of-type(odd)::before{left:-180px;top:-60px}
+.dishrow:nth-of-type(even)::before{right:-180px;top:-60px}
+@media(prefers-reduced-motion:reduce){.heroStage,.plate .frame{transform:none!important}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"UMAMI Restaurant","servesCuisine":["Chinese","Indo-Chinese","Thai"],"telephone":"+918928460624","address":{"@type":"PostalAddress","streetAddress":"Shop No. 4, Plot No. 29, Nandidham CHS, Sector 42A, Krishna Changa Naik Marg, Seawoods","addressLocality":"Navi Mumbai","postalCode":"400706","addressCountry":"IN"},"openingHours":"Mo-Su 12:00-24:00"}
@@ -84,7 +134,7 @@ footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14p
 
 <div class="hero">
   <div class="ring"></div>
-  <img class="dish" id="heroDish" src="images/umami-noodles-real-v2.jpg?v=20261227" alt="Noodles served at UMAMI Restaurant, Seawoods">
+  <div class="heroShadow"></div><div class="heroStage tilt" id="heroStage"><img class="dish" id="heroDish" src="images/umami-noodles-real-v2.jpg?v=20261227-3d" alt="Noodles served at UMAMI Restaurant, Seawoods"></div><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
   <div>
     <h1>UMAMI</h1>
     <p class="sub" data-en="Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods" data-hi="चीनी, इंडो-चीनी और थाई स्वाद — सीवुड्स के दिल में">Chinese, Indo-Chinese &amp; Thai — in the heart of Seawoods</p>
@@ -109,7 +159,7 @@ footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14p
   <p class="lead" data-en="Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day." data-hi="उमामी वह गहरा, नमकीन पाँचवाँ स्वाद है — और यही इस सीवुड्स किचन की पहचान है। वोक में बने चीनी व्यंजन, इंडो-चीनी पसंद और थाई गर्माहट, रोज़ दोपहर से आधी रात तक।">Umami is the deep, savoury fifth taste — and it is what this Seawoods kitchen cooks for. Wok-tossed Chinese, Indo-Chinese favourites and Thai warmth, served from lunch till midnight, every single day.</p>
 
   <div class="dishrow">
-    <figure class="plate"><img class="spin" src="images/umami-chilli-chicken-real-v2.jpg?v=20261227" alt="Chilli chicken served at UMAMI Restaurant"><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-chilli-chicken-real-v2.jpg?v=20261227-3d" alt="Chilli chicken served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="Guest favourites" data-hi="मेहमानों की पसंद">Guest favourites</span>
       <h3 data-en="Bao, dumplings &amp; small plates" data-hi="बाओ, डम्पलिंग और छोटे प्लेट">Bao, dumplings &amp; small plates</h3>
@@ -118,7 +168,7 @@ footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14p
   </div>
 
   <div class="dishrow rev">
-    <figure class="plate"><img class="spin" src="images/umami-noodles-real-v2.jpg?v=20261227" alt="Wok noodles served at UMAMI Restaurant"><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame circle tilt"><img class="spin" src="images/umami-noodles-real-v2.jpg?v=20261227-3d" alt="Wok noodles served at UMAMI Restaurant"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="From the wok" data-hi="वोक से">From the wok</span>
       <h3 data-en="Noodles, rice &amp; wok fire" data-hi="नूडल्स, चावल और वोक की आग">Noodles, rice &amp; wok fire</h3>
@@ -127,7 +177,7 @@ footer{padding:50px 5vw 110px;text-align:center;color:var(--muted);font-size:14p
   </div>
 
   <div class="dishrow">
-    <figure class="plate"><img class="spin" src="images/umami-interior-real-v2.jpg?v=20261227" alt="Inside UMAMI Restaurant, Seawoods"><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
+    <figure class="plate"><div class="frame arch tilt"><img class="spin" src="images/umami-interior-real-v2.jpg?v=20261227-3d" alt="Inside UMAMI Restaurant, Seawoods"></div><div class="shadow"></div><figcaption data-en="Real photograph from UMAMI's public listing" data-hi="UMAMI की सार्वजनिक लिस्टिंग की असली तस्वीर">Real photograph from UMAMI's public listing</figcaption></figure>
     <div>
       <span class="tag" data-en="Thai warmth" data-hi="थाई गर्माहट">Thai warmth</span>
       <h3 data-en="A little Bangkok in Seawoods" data-hi="सीवुड्स में छोटा-सा बैंकॉक">A little Bangkok in Seawoods</h3>
@@ -203,10 +253,35 @@ document.getElementById('bookForm').addEventListener('submit',e=>{
   window.open("https://wa.me/918928460624?text="+encodeURIComponent(msg),"_blank");
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 3D tilt: pointer + touch, presentation only
+if(!reduced){
+  document.querySelectorAll('.tilt').forEach(el=>{
+    let raf=null;
+    const move=(x,y)=>{
+      const r=el.getBoundingClientRect();
+      const px=(x-r.left)/r.width-.5, py=(y-r.top)/r.height-.5;
+      if(raf)cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        el.style.transition='transform .12s ease-out';
+        el.style.transform=`rotateY(${px*16}deg) rotateX(${-py*14}deg) translateZ(0) scale(1.02)`;
+      });
+    };
+    const reset=()=>{el.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';el.style.transform='rotateY(0) rotateX(0) scale(1)'};
+    el.addEventListener('pointermove',e=>move(e.clientX,e.clientY));
+    el.addEventListener('pointerleave',reset);
+    el.addEventListener('touchmove',e=>{const t=e.touches[0];move(t.clientX,t.clientY)},{passive:true});
+    el.addEventListener('touchend',reset);
+  });
+}
+
 if(window.gsap&&window.ScrollTrigger&&!reduced){
   gsap.registerPlugin(ScrollTrigger);
   gsap.to("#heroDish",{rotate:120,scale:1.12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
-  gsap.utils.toArray(".spin").forEach(img=>{
+  gsap.utils.toArray(".orb").forEach((o,i)=>{gsap.to(o,{y:(i+1)*-70,x:(i-1)*36,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}})});
+  gsap.to(".heroShadow",{scaleX:.72,opacity:.55,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+  gsap.utils.toArray(".plate .shadow").forEach(sh=>{gsap.fromTo(sh,{scaleX:.8,opacity:.6},{scaleX:1.05,opacity:1,ease:"none",scrollTrigger:{trigger:sh,start:"top bottom",end:"top 45%",scrub:1}})});
+  gsap.utils.toArray(".frame.circle .spin").forEach(img=>{
     gsap.fromTo(img,{rotate:-14,y:60},{rotate:14,y:-60,ease:"none",scrollTrigger:{trigger:img,start:"top bottom",end:"bottom top",scrub:1}});
   });
   gsap.utils.toArray("section h2, .dishrow > div, .fact, .visit").forEach(el=>{
